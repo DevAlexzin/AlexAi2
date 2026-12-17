@@ -44,7 +44,7 @@ module.exports = {
   ◦  *${group_db.raid ? "[ √ ]" : "[ × ]"}* Antiraid
   ◦  *${group_db.welcome.status ? "[ √ ]" : "[ × ]"}* Bienvenida
   ◦  *${group_db.leave.status ? "[ √ ]" : "[ × ]"}* Despedida\n
-*Powered By ${BOT_CONFIG.BOT_NAME}*`;
+*Powered By ${BOT_CONFIG.CREATOR_NAME}*`;
     Darlyn.sendMessage(
       m.chat,
       {

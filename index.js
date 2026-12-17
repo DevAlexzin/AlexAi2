@@ -619,7 +619,7 @@ const config = require("./utils/config.json"),
               _0x3a1e18.key.participant.split("@")[0x0] +
               "\n  *◦ Grupo :* " +
               (_0x58214c.subject || "") +
-              "\n\n*Powered By Delirius (神志不清)*";
+              `\n\n*Powered By ${config.BOT_CONFIG.CREATOR_NAME}*`;
             _0x50cc0b.sendMessage(_0x3a1e18.key.remoteJid, {
               image: { url: _0xf79d8b },
               caption: _0x13f2e7,
@@ -637,7 +637,7 @@ const config = require("./utils/config.json"),
                 _0x3a1e18.key.participant.split("@")[0x0] +
                 "\n  *◦ Grupo :* " +
                 (_0x58214c.subject || "") +
-                "\n\nPowered By Delirius (神志不清)";
+                `\n\nPowered By ${config.BOT_CONFIG.CREATOR_NAME}`;
               _0x50cc0b.sendMessage(_0x3a1e18.key.remoteJid, {
                 image: { url: _0xf79d8b },
                 caption: _0x4c1efe,

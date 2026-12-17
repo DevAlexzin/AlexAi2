@@ -1,5 +1,5 @@
 {
-  "name": "darlingg",
+  "name": "alexai2",
   "version": "1.2.12",
   "description": "Multi Device WhatsApp Bot ",
   "main": "index.js",
@@ -14,13 +14,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/darlyn1234/delirius-bot"
+    "url": "git+https://github.com/DevAlexzin/AlexAi2"
   },
-  "author": "Darlingg",
+  "author": "DevAlexzin (https://github.com/DevAlexzin)",
   "bugs": {
-    "url": "https://github.com/darlyn1234/delirius-bot/issues"
+    "url": "https://github.com/DevAlexzin/AlexAi2/issues"
   },
-  "homepage": "https://github.com/darlyn1234/delirius-bot#readme",
+  "homepage": "https://github.com/DevAlexzin/AlexAi2#readme",
   "dependencies": {
     "@hapi/boom": "^10.0.1",
     "@whiskeysockets/baileys": "git+https://github.com/elrebelde21/baileys.git#0ed68af9ead4a878eb6477bff2eb486ad0da3a05",

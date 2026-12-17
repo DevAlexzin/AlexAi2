@@ -43,8 +43,8 @@ module.exports = {
           } --estilo\n*Lista de estilos ∙*\n\n--${vendor.join("\n--")}`,
         );
       const data = new Sticker(res, {
-        packname: packMessage.stickerMetadata.packauthor,
-        author: packMessage.stickerMetadata.packname,
+        packname: packMessage.stickerMetadata.packname,
+        author: packMessage.BOT_CONFIG.CREATOR_NAME,
       });
       await client.sendMessage(m.chat, await data.toMessage(), { quoted: m });
       statistics("sticker");
@@ -57,8 +57,8 @@ module.exports = {
           } --estilo\n*Lista de estilos ∙*\n\n--${vendor.join("\n--")}`,
         );
       const data = new Sticker(res, {
-        packname: packMessage.stickerMetadata.packauthor,
-        author: packMessage.stickerMetadata.packname,
+        packname: packMessage.stickerMetadata.packname,
+        author: packMessage.BOT_CONFIG.CREATOR_NAME,
       });
       await client.sendMessage(m.chat, await data.toMessage(), { quoted: m });
       statistics("sticker");

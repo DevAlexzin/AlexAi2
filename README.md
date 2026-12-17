@@ -1,5 +1,7 @@
 # AlexAi2
 
+Creador de esta versión · [DevAlexzin](https://github.com/DevAlexzin) · [Panel](https://princess-panel.skyultraplus.online/)
+
 Bot de WhatsApp basado en [Delirius Bot de darlyn1234](https://github.com/darlyn1234/delirius-bot), con SQLite y [Baileys de elrebelde21](https://github.com/elrebelde21/baileys).
 
 ## Inicio

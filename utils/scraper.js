@@ -1,6 +1,6 @@
 const { default: axios } = require("../utils/http");
 const { load } = require("cheerio");
-const { BASE_URL } = require("../utils/config.json");
+const { BASE_URL, BOT_CONFIG } = require("../utils/config.json");
 const { humanFileSize } = require("../utils");
 
 class Scraper {
@@ -79,7 +79,7 @@ class Scraper {
           });
           if (results.length > 0) {
             resolve({
-              creator: "darlingg",
+              creator: BOT_CONFIG.CREATOR_NAME,
               status: true,
               data: results,
             });
@@ -102,7 +102,7 @@ class Scraper {
         });
         if (!response_search.data || !response_search.data.data.length) {
           return reject({
-            creator: "darlingg",
+            creator: BOT_CONFIG.CREATOR_NAME,
             status: false,
             msg: "No results found",
           });
@@ -114,7 +114,7 @@ class Scraper {
           },
         });
         resolve({
-          creator: "darlingg",
+          creator: BOT_CONFIG.CREATOR_NAME,
           status: true,
           data: {
             title: track.title,
@@ -131,7 +131,7 @@ class Scraper {
           },
         });
       } catch (error) {
-        reject({ creator: "darlingg", status: false, msg: error.message });
+        reject({ creator: BOT_CONFIG.CREATOR_NAME, status: false, msg: error.message });
       }
     });
   };

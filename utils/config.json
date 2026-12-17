@@ -7,7 +7,6 @@
   "removeBG": "",
   "musixMatch": "",
   "stickerMetadata": {
-    "packauthor": "୨     ( 🥢 )       ⃘𓏸     D𝗲l𝗂𝗋𝗂uઽ.     ⃘𓏸",
     "packname": "神志不清"
   },
   "BASE_URL": "https://delirius-apiofc.vercel.app",
@@ -27,7 +26,9 @@
   "SESSION_NAME": "auth/main",
   "BOT_CONFIG": {
     "BOT_NAME": "Delirius",
-    "CREATOR_NAME": "Sarethxxx",
+    "CREATOR_NAME": "DevAlexzin",
+    "CREATOR_URL": "https://github.com/DevAlexzin",
+    "PANEL_URL": "https://princess-panel.skyultraplus.online/",
     "MONEY_SYMBOL": "$",
     "MONEY_NAME": "DeliCoins"
   },

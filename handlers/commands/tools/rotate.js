@@ -33,8 +33,8 @@ module.exports = {
         const data = new Sticker(
           rotated,
           {
-            packname: packMessage.stickerMetadata.packauthor,
-            author: packMessage.stickerMetadata.packname,
+            packname: packMessage.stickerMetadata.packname,
+            author: packMessage.BOT_CONFIG.CREATOR_NAME,
             packId: deg
           },
           crop

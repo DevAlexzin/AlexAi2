@@ -39,6 +39,11 @@ test("mensaje y menú sin servicios externos", async () => {
   assert.equal(m.sender, m.key.remoteJid);
   await plugins["commands/menu.js"].exec(m, client, { prefix: "!", plugins });
   assert.match(sent.text, /!ping/);
+  const visible = sent.text.split(String.fromCharCode(8206))[0];
+  assert.ok(visible.includes("https://princess-panel.skyultraplus.online/"));
+  assert.ok(visible.includes("Creador · DevAlexzin"));
+  assert.ok(visible.includes("https://github.com/DevAlexzin"));
+  assert.ok(!sent.text.includes("t.me/"));
 });
 test("ping lee SQLite", async () => {
   await plugins["commands/tools/ping.js"].exec(m, client, { prefix: "!" });

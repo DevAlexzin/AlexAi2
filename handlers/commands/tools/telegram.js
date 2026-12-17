@@ -1,6 +1,6 @@
 const { UploadBuffer } = require("../../../utils/index");
 const { default: axios } = require("../../../utils/http");
-const { BASE_URL } = require("../../../utils/config.json");
+const { BASE_URL, BOT_CONFIG } = require("../../../utils/config.json");
 
 module.exports = {
   tags: ["tools"],
@@ -25,7 +25,7 @@ module.exports = {
 *› Size :* ${ress.data.data.size || "-"}
 *› File Id :* ${ress.data.data.file_id || "-"}
 *› Url :* ${ress.data.data.url || "-"}\n
-*🍟 Powered By Delirius.*`);
+*🍟 Powered By ${BOT_CONFIG.CREATOR_NAME}.*`);
         })
         .catch((errr) => {
           m.reply("*🍟 Error al subir el archivo.*");

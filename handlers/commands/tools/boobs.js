@@ -9,7 +9,7 @@ module.exports = {
       Darlyn.sendFileFromUrl(
         m.chat,
         BASE_URL + "/nsfw/boobs",
-        "*Powered By Delirius (神志不清)*",
+        `*Powered By ${BOT_CONFIG.CREATOR_NAME}*`,
         m,
         "",
         "jpeg",

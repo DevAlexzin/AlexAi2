@@ -19,8 +19,8 @@ module.exports = {
         }
       });
       const data = new Sticker(Buffer.from(media.data.result.split(',').map(Number)), {
-        packname: packMessage.stickerMetadata.packauthor,
-        author: packMessage.stickerMetadata.packname,
+        packname: packMessage.stickerMetadata.packname,
+        author: packMessage.BOT_CONFIG.CREATOR_NAME,
       });
       await Delirius.sendMessage(m.chat, await data.toMessage(), { quoted: m });
       statistics("sticker");

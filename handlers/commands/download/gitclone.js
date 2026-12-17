@@ -11,7 +11,7 @@ module.exports = {
     const text = args.join(" ");
     if (!text)
       return m.reply(
-        "*🍟 Ingresa un enlace de GitHub.*\n*Ejemplo:* gitclone https://github.com/darlyn1234/delirius-bot",
+        "*🍟 Ingresa un enlace de GitHub.*\n*Ejemplo:* gitclone https://github.com/DevAlexzin/AlexAi2",
       );
     try {
       const { data: gitclone } = await axios.get(
@@ -35,7 +35,7 @@ module.exports = {
         `*› Estrellas :* ${ConvertMiles(gitclone.data.stargazers)}\n` +
         `*› Vistas :* ${ConvertMiles(gitclone.data.views)}\n` +
         `*› Descripción :* ${gitclone.data.description}\n\n` +
-        `> *❄️ Powered By ${BOT_CONFIG.BOT_NAME}*`;
+        `> *❄️ Powered By ${BOT_CONFIG.CREATOR_NAME}*`;
       const rq = await Darlyn.sendMessage(
         m.chat,
         { image: { url: gitclone.data.image }, caption: gitInfo },

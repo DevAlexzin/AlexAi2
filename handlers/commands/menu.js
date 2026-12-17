@@ -1,3 +1,4 @@
+const { BOT_CONFIG } = require("../../utils/config.json");
 const { getDevice } = require("@whiskeysockets/baileys");
 const _ = require("lodash");
 const more = String.fromCharCode(8206);
@@ -13,14 +14,16 @@ module.exports = {
         `*Hola, como estas?* @${m.sender.split("@")[0]} 🌵 ( *%pushname* )\n
 > › ᴅʙ : ꜱqʟɪᴛᴇ
 > › ᴄᴍᴅ ᴛᴏᴛᴀʟꜱ : ${Object.keys(plugins).length}
-> › ᴛᴇʟᴇɢʀᴀᴍ ʙᴏᴛ : https://t.me/deliriuussBot
+> › Panel · ${BOT_CONFIG.PANEL_URL}
+> › Creador · ${BOT_CONFIG.CREATOR_NAME}
+> › GitHub · ${BOT_CONFIG.CREATOR_URL}
 > › ᴘᴀɪꜱ & ᴅᴇᴠɪᴄᴇ : ${flag.name} ${flag.emoji} (%device)
 
 %readmore\n`.trimStart();
       const header = "   `%category`\n";
       const body = "* *%cmd* %opts%args %flags";
       const footer = "";
-      const after = "> Powered by Delirius";
+      const after = `> Powered by ${BOT_CONFIG.CREATOR_NAME}`;
       const help = Object.values(plugins)
         .filter(
           (plugin) =>

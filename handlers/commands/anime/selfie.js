@@ -21,7 +21,7 @@ module.exports = {
 *› Peso :* ${__data.data.data.size || "0kbps"}
 *› Nsfw :* ${__data.data.data.nsfw ? "[ √ ]" : "[ × ]"}
 *› Source :* ${__data.data.data.source || "-"}\n
-*🍟 Powered By Delirius.*`,
+*🍟 Powered By ${BOT_CONFIG.CREATOR_NAME}.*`,
           },
           { quoted: m },
         );

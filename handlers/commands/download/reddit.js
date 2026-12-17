@@ -1,4 +1,4 @@
-const { BASE_URL } = require("../../../utils/config.json");
+const { BASE_URL, BOT_CONFIG } = require("../../../utils/config.json");
 const { default: axios } = require("../../../utils/http");
 const { ConvertMiles } = require("../../../utils/index");
 const { statistics } = require("../../../db");
@@ -38,7 +38,7 @@ module.exports = {
             `*› Votos :* ${ConvertMiles(ups) || "-"}\n` +
             `*› Comentarios :* ${comments || "-"}\n` +
             `*› Publicado :* ${created || "-"}\n` +
-            `*› Enlace :* ${url || "-"}\n\nPowered By Delirius`;
+            `*› Enlace :* ${url || "-"}\n\nPowered By ${BOT_CONFIG.CREATOR_NAME}`;
           if (download && download.length > 0) {
             if (download.length === 1) {
               await Darlyn.sendMessage(

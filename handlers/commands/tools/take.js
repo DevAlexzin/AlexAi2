@@ -1,3 +1,4 @@
+const { BOT_CONFIG } = require("../../../utils/config.json")
 const { Sticker } = require("../../../utils/sticker")
 const { statistics } = require("../../../db")
 
@@ -9,7 +10,7 @@ module.exports = {
   exec: async (m, client, { prefix, cmd, arg }) => {
     try {
       let pack = arg.split('|')[0]
-      let author = arg.split('|')[1] || ''
+      let author = arg.split('|')[1] || BOT_CONFIG.CREATOR_NAME
       if (!pack) return m.reply('*🚩 Se requiere el nombre del paquete.*')
       if (m.quoted && m.quoted.mtype == 'stickerMessage') {
         const buff = await client.downloadMediaMessage(m.quoted)

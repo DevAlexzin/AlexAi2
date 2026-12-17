@@ -13,7 +13,7 @@ module.exports = {
           m.chat,
           {
             image: { url: __data.data.results[0].url },
-            caption: "*Powered By " + BOT_CONFIG.BOT_NAME + "*",
+            caption: "*Powered By " + BOT_CONFIG.CREATOR_NAME + "*",
           },
           { quoted: m },
         );

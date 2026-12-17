@@ -26,7 +26,7 @@ module.exports = {
 *› Usuario :* ${responseeeeexdd.username}
 *› Enlace :* https://www.pixiv.net/en/artworks/${responseeeeexdd.id}
 *› Desc :* ${responseeeeexdd.description}\n
-> 🍟 Powered By ${BOT_CONFIG.BOT_NAME}`;
+> 🍟 Powered By ${BOT_CONFIG.CREATOR_NAME}`;
       Delirius.sendMessage(
         m.chat,
         {

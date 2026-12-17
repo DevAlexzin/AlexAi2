@@ -30,7 +30,7 @@ module.exports = {
           `*› Seguidores :* ${rrrrrr.data.data.followers}\n` +
           `*› Publicado :* ${rrrrrr.data.data.upload}\n` +
           `*› Profile :* ${rrrrrr.data.data.author_url}\n` +
-          `*› Descripcion :* ${rrrrrr.data.data.description}\n\n*🍟 Powered By ${BOT_CONFIG.BOT_NAME}*`;
+          `*› Descripcion :* ${rrrrrr.data.data.description}\n\n*🍟 Powered By ${BOT_CONFIG.CREATOR_NAME}*`;
         await Darlyn.sendFileFromUrl(
           m.chat,
           rrrrrr.data.data.download?.url || rrrrrr.data.data.thumbnail,
@@ -55,7 +55,7 @@ module.exports = {
 *› Likes :* ${imggresss.likes}
 *› Creado :* ${imggresss.created_at}
 *› Url :* https://es.pinterest.com/${imggresss.username}\n
-*🍟 Powered By ${BOT_CONFIG.BOT_NAME}*`;
+*🍟 Powered By ${BOT_CONFIG.CREATOR_NAME}*`;
           await Darlyn.sendMessage(
             m.chat,
             { image: { url: imggresss.image }, caption: txtPinterest },

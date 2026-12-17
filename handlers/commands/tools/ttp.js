@@ -20,8 +20,8 @@ module.exports = {
         responseType: "arraybuffer",
       });
       const data = new Sticker(media.data, {
-        packname: packMessage.stickerMetadata.packauthor,
-        author: packMessage.stickerMetadata.packname,
+        packname: packMessage.stickerMetadata.packname,
+        author: packMessage.BOT_CONFIG.CREATOR_NAME,
       });
       await Delirius.sendMessage(m.chat, await data.toMessage(), { quoted: m });
       statistics("sticker");

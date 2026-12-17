@@ -14,10 +14,10 @@ module.exports = {
     let crop = flags.find(v => cropStyle.map(x => x == v.toLowerCase()))
     let packname = /\|/i.test(body)
       ? arg.split('|')[0]
-      : packMessage.stickerMetadata.packauthor
-    let stickerAuthor = /\|/i.test(body)
-      ? arg.split('|')[1]
       : packMessage.stickerMetadata.packname
+    let stickerAuthor = /\|/i.test(body)
+      ? arg.split('|')[1] || packMessage.BOT_CONFIG.CREATOR_NAME
+      : packMessage.BOT_CONFIG.CREATOR_NAME
     let categories = Object.keys(Emoji).includes(arg.split('|')[2])
       ? arg.split('|')[2]
       : 'love' || 'love'
