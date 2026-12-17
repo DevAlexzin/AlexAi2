@@ -4,6 +4,38 @@ const _ = require("lodash");
 const more = String.fromCharCode(8206);
 const readMore = more.repeat(4001);
 const { country } = require("../../utils/http");
+const axios = require("axios");
+const { load } = require("cheerio");
+const { fromBuffer } = require("file-type");
+
+async function menuImage() {
+  const url = BOT_CONFIG.MENU_IMAGE;
+  const options = {
+    responseType: "arraybuffer",
+    timeout: 7000,
+    maxContentLength: 10 * 1024 * 1024,
+  };
+  let { data, headers } = await axios.get(url, options);
+  if (headers["content-type"]?.includes("text/html")) {
+    const $ = load(data.toString());
+    const src =
+      $('meta[property="og:image"]').attr("content") ||
+      $('meta[name="twitter:image"]').attr("content") ||
+      $("main img").first().attr("src");
+    if (!src) throw Error("Imagen no disponible");
+    const image = new URL(src, url);
+    if (
+      image.protocol !== "https:" ||
+      !/(^|\.)kommodo\.ai$/.test(image.hostname)
+    )
+      throw Error("Origen de imagen no válido");
+    ({ data } = await axios.get(image.href, options));
+  }
+  if (!(await fromBuffer(data))?.mime.startsWith("image/"))
+    throw Error("Formato de imagen no válido");
+  return data;
+}
+
 module.exports = {
   cmd: ["menu", "help"],
   help: ["help"],
@@ -16,7 +48,6 @@ module.exports = {
 > › ᴄᴍᴅ ᴛᴏᴛᴀʟꜱ : ${Object.keys(plugins).length}
 > › Panel · ${BOT_CONFIG.PANEL_URL}
 > › Creador · ${BOT_CONFIG.CREATOR_NAME}
-> › GitHub · ${BOT_CONFIG.CREATOR_URL}
 > › ᴘᴀɪꜱ & ᴅᴇᴠɪᴄᴇ : ${flag.name} ${flag.emoji} (%device)
 
 %readmore\n`.trimStart();
@@ -94,6 +125,16 @@ module.exports = {
         }),
         after,
       ].join("\n");
+      try {
+        const image = await menuImage();
+        return await Delirius.sendMessage(
+          m.chat,
+          { image, caption: _text, mentions: [m.sender] },
+          { quoted: m },
+        );
+      } catch {
+        // El menú sigue disponible si falla la descarga o el envío de la imagen.
+      }
       await Delirius.sendMessage(
         m.chat,
         { text: _text, mentions: [m.sender] },

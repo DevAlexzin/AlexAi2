@@ -34,7 +34,10 @@ test("carga todos los módulos", () => {
   }
   assert.ok(Object.keys(plugins).length >= 75);
 });
-test("mensaje y menú sin servicios externos", async () => {
+test("menú de texto si Kommodo no responde", async (t) => {
+  t.mock.method(require("axios"), "get", async () => {
+    throw Error("sin red");
+  });
   require("../utils/simple").Serialize(client, m);
   assert.equal(m.sender, m.key.remoteJid);
   await plugins["commands/menu.js"].exec(m, client, { prefix: "!", plugins });
@@ -42,7 +45,7 @@ test("mensaje y menú sin servicios externos", async () => {
   const visible = sent.text.split(String.fromCharCode(8206))[0];
   assert.ok(visible.includes("https://princess-panel.skyultraplus.online/"));
   assert.ok(visible.includes("Creador · DevAlexzin"));
-  assert.ok(visible.includes("https://github.com/DevAlexzin"));
+  assert.doesNotMatch(sent.text, /github\.com|GitHub ·/i);
   assert.ok(!sent.text.includes("t.me/"));
 });
 test("ping lee SQLite", async () => {
@@ -93,4 +96,31 @@ test("contadores simultáneos", async () => {
   const { statistics, info } = require("../db");
   await Promise.all(Array.from({ length: 20 }, () => statistics("cmd")));
   assert.equal((await info("stats")).stats.cmd, 20);
+});
+
+test("menú con imagen directa o página de Kommodo, sin enlace de GitHub", async (t) => {
+  const jpeg = Buffer.from("ffd8ffe000104a46494600010100000100010000", "hex");
+  const url = "https://kommodo.ai/i/TajfoKda6GASsK6vlVng";
+  let html = false;
+  const mock = t.mock.method(require("axios"), "get", async (src) => {
+    if (html && src === url)
+      return {
+        headers: { "content-type": "text/html" },
+        data: Buffer.from('<meta property="og:image" content="/img/menu.jpg">'),
+      };
+    return { headers: { "content-type": "image/jpeg" }, data: jpeg };
+  });
+  for (html of [false, true]) {
+    sent = null;
+    await plugins["commands/menu.js"].exec(m, client, { prefix: "!", plugins });
+    assert.equal(sent.image, jpeg);
+    assert.match(sent.caption, /!ping/);
+    assert.match(sent.caption, /Creador · DevAlexzin/);
+    assert.doesNotMatch(sent.caption, /github\.com|GitHub ·/i);
+    assert.deepEqual(sent.mentions, [m.sender]);
+  }
+  assert.deepEqual(
+    mock.mock.calls.map((c) => c.arguments[0]),
+    [url, url, "https://kommodo.ai/img/menu.jpg"],
+  );
 });
