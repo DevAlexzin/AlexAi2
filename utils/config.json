@@ -1,0 +1,35 @@
+{
+  "owner": [],
+  "autoPost": false,
+  "autoRead": false,
+  "composing": false,
+  "session_id": "",
+  "removeBG": "",
+  "musixMatch": "",
+  "stickerMetadata": {
+    "packauthor": "୨     ( 🥢 )       ⃘𓏸     D𝗲l𝗂𝗋𝗂uઽ.     ⃘𓏸",
+    "packname": "神志不清"
+  },
+  "BASE_URL": "https://delirius-apiofc.vercel.app",
+  "MSG": {
+    "botNotAdmin": "*🚩 El bot necesita ser administrador.*",
+    "notGroupAdmin": "*🚩 Este comando es solo para administradores del grupo.*",
+    "mentionedOrQuotedJid": "*🚩Responde a un mensaje o menciona al usuario.*",
+    "groupMsg": "*🚩 Este comando solo puede ser usado en grupos.*",
+    "owner": "*🚩 Este comando solo puede ser usado por el creador.*",
+    "userBanned": "*🚩 Haz sido baneado del uso del bot.*",
+    "userPremium": "*🚩 Este comando solo puede ser usado por usuarios premium.*",
+    "notModerator": "*🚩 Este comando solo puede ser usado por moderadores del bot.*",
+    "banchatmsg": "*🚩 El bot esta baneado en este grupo.*",
+    "success": "*🚩 Ejecutado exitosamente.*",
+    "private": "*🚩 Comando solo para chat privado.*"
+  },
+  "SESSION_NAME": "auth/main",
+  "BOT_CONFIG": {
+    "BOT_NAME": "Delirius",
+    "CREATOR_NAME": "Sarethxxx",
+    "MONEY_SYMBOL": "$",
+    "MONEY_NAME": "DeliCoins"
+  },
+  "onlyowner": false
+}

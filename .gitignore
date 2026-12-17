@@ -1,0 +1,10 @@
+view
+db/*
+auth/*
+!db/index.js
+!.gitkeep
+temp
+node_modules
+z.js
+.env*
+*.log
