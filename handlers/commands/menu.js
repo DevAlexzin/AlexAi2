@@ -5,7 +5,6 @@ const more = String.fromCharCode(8206);
 const readMore = more.repeat(4001);
 const { country } = require("../../utils/http");
 const axios = require("axios");
-const { load } = require("cheerio");
 const { fromBuffer } = require("file-type");
 
 async function menuImage() {
@@ -15,22 +14,7 @@ async function menuImage() {
     timeout: 7000,
     maxContentLength: 10 * 1024 * 1024,
   };
-  let { data, headers } = await axios.get(url, options);
-  if (headers["content-type"]?.includes("text/html")) {
-    const $ = load(data.toString());
-    const src =
-      $('meta[property="og:image"]').attr("content") ||
-      $('meta[name="twitter:image"]').attr("content") ||
-      $("main img").first().attr("src");
-    if (!src) throw Error("Imagen no disponible");
-    const image = new URL(src, url);
-    if (
-      image.protocol !== "https:" ||
-      !/(^|\.)kommodo\.ai$/.test(image.hostname)
-    )
-      throw Error("Origen de imagen no válido");
-    ({ data } = await axios.get(image.href, options));
-  }
+  const { data } = await axios.get(url, options);
   if (!(await fromBuffer(data))?.mime.startsWith("image/"))
     throw Error("Formato de imagen no válido");
   return data;

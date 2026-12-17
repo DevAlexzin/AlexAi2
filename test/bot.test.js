@@ -34,7 +34,7 @@ test("carga todos los módulos", () => {
   }
   assert.ok(Object.keys(plugins).length >= 75);
 });
-test("menú de texto si Kommodo no responde", async (t) => {
+test("menú de texto si el servidor de imágenes no responde", async (t) => {
   t.mock.method(require("axios"), "get", async () => {
     throw Error("sin red");
   });
@@ -98,29 +98,26 @@ test("contadores simultáneos", async () => {
   assert.equal((await info("stats")).stats.cmd, 20);
 });
 
-test("menú con imagen directa o página de Kommodo, sin enlace de GitHub", async (t) => {
+test("menú con imagen JPG directa, sin enlace de GitHub", async (t) => {
   const jpeg = Buffer.from("ffd8ffe000104a46494600010100000100010000", "hex");
-  const url = "https://kommodo.ai/i/TajfoKda6GASsK6vlVng";
-  let html = false;
-  const mock = t.mock.method(require("axios"), "get", async (src) => {
-    if (html && src === url)
-      return {
-        headers: { "content-type": "text/html" },
-        data: Buffer.from('<meta property="og:image" content="/img/menu.jpg">'),
-      };
-    return { headers: { "content-type": "image/jpeg" }, data: jpeg };
-  });
-  for (html of [false, true]) {
-    sent = null;
-    await plugins["commands/menu.js"].exec(m, client, { prefix: "!", plugins });
-    assert.equal(sent.image, jpeg);
-    assert.match(sent.caption, /!ping/);
-    assert.match(sent.caption, /Creador · DevAlexzin/);
-    assert.doesNotMatch(sent.caption, /github\.com|GitHub ·/i);
-    assert.deepEqual(sent.mentions, [m.sender]);
-  }
-  assert.deepEqual(
-    mock.mock.calls.map((c) => c.arguments[0]),
-    [url, url, "https://kommodo.ai/img/menu.jpg"],
-  );
+  const url = "https://cdn.imagetourls.com/uploads/tyImg/QaMsXKgT.jpg";
+  const mock = t.mock.method(require("axios"), "get", async () => ({
+    data: jpeg,
+  }));
+  await plugins["commands/menu.js"].exec(m, client, { prefix: "!", plugins });
+  assert.equal(mock.mock.calls[0].arguments[0], url);
+  assert.equal(sent.image, jpeg);
+  assert.match(sent.caption, /!ping/);
+  assert.match(sent.caption, /Creador · DevAlexzin/);
+  assert.doesNotMatch(sent.caption, /github\.com|GitHub ·/i);
+  assert.deepEqual(sent.mentions, [m.sender]);
+});
+
+test("el menú descarta HTML en lugar de enviarlo como imagen", async (t) => {
+  t.mock.method(require("axios"), "get", async () => ({
+    data: Buffer.from("<!DOCTYPE html><html>Error</html>"),
+  }));
+  await plugins["commands/menu.js"].exec(m, client, { prefix: "!", plugins });
+  assert.match(sent.text, /!ping/);
+  assert.equal(sent.image, undefined);
 });
