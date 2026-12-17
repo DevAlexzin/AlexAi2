@@ -1,3 +1,4 @@
+const { orbitKey } = require("./orbit-config");
 const axios = require("axios");
 const { parsePhoneNumberFromString } = require("libphonenumber-js");
 const { BASE_URL } = require("./config.json");
@@ -63,8 +64,8 @@ async function adapter(config) {
     !/^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/.test(path)
   )
     throw Error("Ruta OrbitX inválida");
-  const key = process.env.ORBITX_API_KEY;
-  if (!key) throw Error("Falta configurar ORBITX_API_KEY");
+  const key = orbitKey();
+  if (!key) throw Error("Falta configurar ORBITX_API_KEY en config.js o en el entorno");
   const headers = {};
   switch (process.env.ORBITX_AUTH) {
     case "bearer":

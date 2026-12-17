@@ -1,3 +1,4 @@
+if (require.main === module) require("./utils/orbit-config").initConfig();
 let plugins;
 
 const {

@@ -8,3 +8,4 @@ node_modules
 z.js
 .env*
 *.log
+/config.js

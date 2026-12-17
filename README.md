@@ -30,7 +30,17 @@ El menú, ping, AFK y la identificación del país funcionan sin Delirius. El co
 
 ### OrbitXSpace
 
-Guarda la clave en el secreto de entorno `ORBITX_API_KEY` y reinicia el bot. La clave se envía únicamente a api.orbitxspace.com en la cabecera `apikey`. Para instalaciones que lo requieran, `ORBITX_AUTH=bearer` y `ORBITX_AUTH=x-api-key` seleccionan otras cabeceras.
+Al instalar o iniciar el bot se crea `config.js` junto a `index.js` si todavía no existe. Abre ese archivo en tu hosting, pega la clave entre las comillas y reinicia el bot.
+
+```js
+module.exports = {
+  ORBITX_API_KEY: "TU_CLAVE",
+};
+```
+
+Git ignora `config.js`. No pongas la clave en `config.example.js` ni en `utils/config.json`. Si el hosting ya define la variable de entorno `ORBITX_API_KEY`, esa variable tiene prioridad.
+
+La clave se envía únicamente a api.orbitxspace.com en la cabecera `apikey`. Para instalaciones que lo requieran, `ORBITX_AUTH=bearer` y `ORBITX_AUTH=x-api-key` seleccionan otras cabeceras.
 
 Usa `!ig`, `!instagram` o `!reel` seguido del enlace público de Instagram. El bot hace POST a `/instagram` con un objeto JSON que contiene el campo `url`. Espera `result.media` con enlaces HTTPS o elementos con `url`, `download_url` o `src`. Descarga los archivos por separado sin la clave, comprueba su formato y envía las imágenes y vídeos en orden. Límite de 64 MiB por archivo. Los dominios aceptados se definen en utils/orbit-media.js.
 
