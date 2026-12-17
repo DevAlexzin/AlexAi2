@@ -1,6 +1,6 @@
 # Rutas pendientes de confirmar en OrbitXSpace
 
-Cada fila indica el archivo que consume la ruta. Instagram ya usa POST /instagram. El país se calcula localmente.
+Cada fila indica el archivo que consume la ruta. Instagram, Spotify y las descargas de TikTok ya usan OrbitXSpace. El país se calcula localmente.
 
 - handlers/commands/anime/selfie.js → /anime/selfie
 - handlers/commands/download/applemusic.js → /download/applemusicdl
@@ -10,10 +10,7 @@ Cada fila indica el archivo que consume la ruta. Instagram ya usa POST /instagra
 - handlers/commands/download/pinterest.js → /search/pinterestv2
 - handlers/commands/download/reddit.js → /download/reddit
 - handlers/commands/download/reddit.js → /tools/reddit
-- handlers/commands/download/spotify.js → /download/spotifydlv3
-- handlers/commands/download/spotify.js → /search/spotify
 - handlers/commands/download/threads.js → /download/threads
-- handlers/commands/download/tiktok.js → /download/tiktok
 - handlers/commands/games/balcard.js → /canvas/balcard
 - handlers/commands/search/codepen.js → /search/codepen
 - handlers/commands/search/gimage.js → /search/gimage

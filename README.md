@@ -31,3 +31,11 @@ Las [rutas sin confirmar](RUTAS.md) siguen usando el proveedor original. Para en
 ```
 
 El cliente admite respuestas JSON con result, data o results, y respuestas de imagen para comandos binarios. Verifica el esquema específico de cada comando antes de activar una ruta. Las pruebas de OrbitX y WhatsApp usan simulaciones.
+
+### TikTok y Spotify
+
+- `!tiktokstalk @usuario` acepta también el enlace del perfil. Si falla la consulta de estadísticas, intenta obtener el nombre público con TikTok oEmbed. Si ambos servicios fallan, devuelve un enlace para consultar el perfil manualmente.
+- `!tt URL` solicita el vídeo y `!ttaudio URL` pide el audio mediante POST a `/tiktok`. La respuesta documentada solo cubre vídeos.
+- `!spotify Sparks Coldplay` y `!spotify URL` usan POST a `/spotify/download2`. El bot lee la canción de `result.response` y puede enviar el MP3 aunque falte la portada.
+
+En redes restringidas permite www.tiktok.com, *.tiktokcdn-us.com, *.tiktokcdn.com, rapid.spotidown.app e i.scdn.co además del dominio de la API. Estos servidores de contenido no necesitan la clave de OrbitXSpace.

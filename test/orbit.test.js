@@ -14,6 +14,7 @@ let reply;
 const original = axios.getAdapter;
 axios.getAdapter = () => async (config) => {
   calls.push(config);
+  if (typeof reply === "function") return reply(config);
   if (reply instanceof Error) throw reply;
   return {
     data: JSON.stringify(reply),
@@ -135,4 +136,109 @@ test("Un CDN sin HEAD no invalida el envío", async () => {
   reply = new Error("HEAD");
   const { sizeFromUrl } = require("../utils/scraper");
   assert.equal((await sizeFromUrl("https://example.org/media")).size, 0);
+});
+async function execute(plugin, cmd, input) {
+  const sent = [];
+  await require("../handlers/commands/" + plugin).exec(
+    { chat: "test", reply: (text) => sent.push({ text }) },
+    { sendMessage: async (_, payload) => sent.push(payload) },
+    { cmd, args: input.split(" ") },
+  );
+  return sent;
+}
+test("TikTok Stalk usa oEmbed si el proveedor responde HTML o status false", async () => {
+  for (const data of [
+    "<!DOCTYPE html>",
+    JSON.stringify({ status: false, message: "Unexpected token '<'" }),
+  ]) {
+    reply = (config) =>
+      config.url.includes("oembed")
+        ? {
+            status: 200,
+            headers: {},
+            config,
+            data: JSON.stringify({ author_name: "Ejemplo" }),
+          }
+        : { status: 200, headers: {}, config, data };
+    const [message] = await execute(
+      "tools/tiktokstalk",
+      "tiktokstalk",
+      "@dnxx.xyz",
+    );
+    assert.match(message.text, /Ejemplo/);
+    assert.match(message.text, /www\.tiktok\.com\/@dnxx\.xyz/);
+    assert.equal(calls.at(-1).headers.apikey, undefined);
+  }
+});
+test("TikTok Stalk conserva ceros y ofrece enlace si ambos servicios fallan", async () => {
+  reply = {
+    status: true,
+    result: { users: { nickname: "Prueba" }, stats: { followerCount: 0 } },
+  };
+  const [ok] = await execute(
+    "tools/tiktokstalk",
+    "tiktokstalk",
+    "https://www.tiktok.com/@dnxx.xyz",
+  );
+  assert.match(ok.text, /Seguidores · 0/);
+  reply = { status: false, message: "<!DOCTYPE html>" };
+  const [fallback] = await execute(
+    "tools/tiktokstalk",
+    "tiktokstalk",
+    "dnxx.xyz",
+  );
+  assert.match(fallback.text, /https:\/\/www.tiktok.com\/@dnxx.xyz/);
+  assert.doesNotMatch(fallback.text, /DOCTYPE|undefined/);
+});
+test("TikTok selecciona vídeo o audio y usa POST", async () => {
+  reply = {
+    status: true,
+    result: {
+      author: { username: "demo" },
+      stats: { likes: 0 },
+      media: {
+        video: "https://v16-notes.tiktokcdn-us.com/v",
+        audio: "https://v16-ies-music.tiktokcdn-us.com/a",
+      },
+    },
+  };
+  const input = "https://vt.tiktok.com/abc/";
+  for (const [cmd, kind] of [
+    ["tt", "video"],
+    ["ttaudio", "audio"],
+  ]) {
+    const [content] = await execute("download/tiktok", cmd, input);
+    assert.equal(content[kind].url, reply.result.media[kind]);
+    assert.equal(calls.at(-1).url, "https://api.orbitxspace.com/tiktok");
+    assert.equal(calls.at(-1).method, "post");
+    assert.deepEqual(JSON.parse(calls.at(-1).data), { url: input });
+  }
+});
+test("Spotify busca y descarga con una sola petición por nombre o enlace", async () => {
+  reply = {
+    status: true,
+    result: {
+      response: {
+        title: "Sparks",
+        artist: "Coldplay",
+        cover: "https://i.scdn.co/image/example",
+        download: { mp3: "https://rapid.spotidown.app/v2?token=fixture" },
+      },
+    },
+  };
+  for (const input of [
+    "Sparks Coldplay",
+    "https://open.spotify.com/track/example",
+  ]) {
+    const before = calls.length;
+    const [cover, track] = await execute("download/spotify", "spotify", input);
+    assert.match(cover.caption, /Sparks/);
+    assert.equal(track.audio.url, reply.result.response.download.mp3);
+    assert.equal(calls.length, before + 1);
+    assert.equal(
+      calls.at(-1).url,
+      "https://api.orbitxspace.com/spotify/download2",
+    );
+    assert.deepEqual(JSON.parse(calls.at(-1).data), { url: input });
+  }
 });

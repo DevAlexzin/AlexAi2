@@ -1,7 +1,11 @@
 const axios = require("axios");
 const { parsePhoneNumberFromString } = require("libphonenumber-js");
 const { BASE_URL } = require("./config.json");
-const routes = { "/download/instagram": "/instagram" };
+const routes = {
+  "/download/instagram": "/instagram",
+  "/download/tiktok": "/tiktok",
+  "/download/spotifydlv3": "/spotify/download2",
+};
 try {
   const custom = JSON.parse(process.env.ORBITX_ROUTES || "{}");
   if (!custom || typeof custom !== "object" || Array.isArray(custom))
