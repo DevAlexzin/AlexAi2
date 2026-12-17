@@ -18,10 +18,16 @@ Vincula la cuenta desde Dispositivos vinculados en WhatsApp escaneando el QR en 
 
 El menú, ping, AFK y la identificación del país funcionan sin Delirius. El comando npm consulta el registro oficial por nombre exacto. Para quitar fondos configura REMOVE_BG_API_KEY en el entorno del proceso.
 
-Las rutas externas sin asignación siguen usando BASE_URL de utils/config.json. Si ese proveedor no responde, los comandos afectados requieren una ruta equivalente. Consulta [el inventario](RUTAS.md). Para OrbitXSpace configura estas variables desde el gestor de secretos o el entorno del proceso.
+### OrbitXSpace
 
-- ORBITX_API_KEY contiene la clave privada de OrbitXSpace.
-- ORBITX_ROUTES es un objeto JSON que asigna cada ruta antigua a una ruta confirmada bajo https://api.orbitxspace.com. Por defecto está vacío.
-- ORBITX_AUTH admite bearer (predeterminado), x-api-key o apikey (parámetro de consulta, solo si el proveedor lo exige).
+Guarda la clave en el secreto de entorno `ORBITX_API_KEY` y reinicia el bot. La clave se envía únicamente a api.orbitxspace.com en la cabecera `apikey`. Para instalaciones que lo requieran, `ORBITX_AUTH=bearer` y `ORBITX_AUTH=x-api-key` seleccionan otras cabeceras.
 
-El adaptador conserva parámetros y respuestas. Confirma el contrato del proveedor antes de activar cada ruta. Si cambia el esquema hace falta adaptar el comando. Las pruebas de OrbitX usan un transporte simulado. No se ha verificado la API real ni la vinculación con WhatsApp.
+Usa `!ig`, `!instagram` o `!reel` seguido del enlace público de Instagram. El bot hace POST a `/instagram` con un objeto JSON que contiene el campo `url`. Espera `result.media` con enlaces HTTPS o elementos con `url`, `download_url` o `src`. Descarga los archivos por separado sin la clave, comprueba su formato y envía las imágenes y vídeos en orden. Límite de 64 MiB por archivo. Los dominios aceptados se definen en utils/orbit-media.js.
+
+Las [rutas sin confirmar](RUTAS.md) siguen usando el proveedor original. Para endpoints POST compatibles puedes definir `ORBITX_ROUTES` como objeto JSON. Cada clave es una ruta del proveedor anterior. El valor puede ser una ruta de OrbitX o un objeto con `path` y `fields` para renombrar parámetros. Ejemplo ficticio de configuración para una búsqueda
+
+```json
+{"/search/ejemplo":{"path":"/ruta-confirmada","fields":{"q":"query"}}}
+```
+
+El cliente admite respuestas JSON con result, data o results, y respuestas de imagen para comandos binarios. Verifica el esquema específico de cada comando antes de activar una ruta. Las pruebas de OrbitX y WhatsApp usan simulaciones.

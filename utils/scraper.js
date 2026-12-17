@@ -125,7 +125,7 @@ class Scraper {
             likes: track.likes,
             comments: track.comments,
             url: track.link,
-            avatar: response_download.data.data.author.avatar_url,
+            avatar: response_download.data.data.author?.avatar_url,
             image: response_download.data.data.imageURL,
             download: response_download.data.data.url,
           },
@@ -162,43 +162,23 @@ class Scraper {
    * @param {string} url
    * @returns {Promise<ISizeFromUrl>}
    */
+  // El tamaño es opcional. Algunos CDN no admiten HEAD.
   static sizeFromUrl = async (url) => {
-    return new Promise(async (resolve, reject) => {
-      try {
-        if (!this.isUrl(url)) {
-          return reject({
-            creator: "darlingg",
-            status: false,
-            msg: "Invalid URL",
-          });
-        }
-        const res = await axios.head(url);
-        const size = res.headers["content-length"];
-        if (!size) {
-          return reject({
-            creator: "darlingg",
-            status: false,
-            msg: "Size not found",
-          });
-        }
-        resolve({
-          creator: "darlingg",
-          status: true,
-          size: Number(size),
-          size_format: humanFileSize(size, true, 2),
-        });
-      } catch (error) {
-        reject({
-          creator: "darlingg",
-          status: false,
-          msg:
-            error.message ||
-            new Error(error).message ||
-            error.toString() ||
-            String(error),
-        });
+    let size = 0;
+    try {
+      if (typeof url === "string" && /^https?:\/\//.test(url)) {
+        const res = await axios.head(url, { timeout: 4000 });
+        const length = Number(res.headers["content-length"]);
+        if (Number.isSafeInteger(length) && length > 0) size = length;
       }
-    });
+    } catch {
+      // El archivo ya se envió.
+    }
+    return {
+      status: size > 0,
+      size,
+      size_format: humanFileSize(size, true, 2),
+    };
   };
 
   static marin_kitagawa = async () => {

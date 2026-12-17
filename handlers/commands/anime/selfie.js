@@ -6,10 +6,10 @@ module.exports = {
   cmd: ["selfie", "selfies"],
   help: ["selfie"],
   exec: async (m, Darlyn) => {
-    axios
+    return axios
       .get(BASE_URL + "/anime/selfie")
-      .then((__data) => {
-        Darlyn.sendMessage(
+      .then(async (__data) => {
+        await Darlyn.sendMessage(
           m.chat,
           {
             image: { url: __data.data.data.image },

@@ -15,47 +15,53 @@ module.exports = {
         `*🚩 Ingresa un enlace o busqueda de Apple Music.*\n\n*Ejemplo ∙* ${prefix + cmd} https://music.apple.com/es/album/sola-remix-feat-daddy-yankee-wisin-farruko-zion-lennox/1183214926?i=1183215242\n\n*Ejemplo:* ${prefix + cmd} Feel Special`,
       );
     const isUrlAppleMusic = /^(https?:\/\/)/.test(text);
-    if (isUrlAppleMusic) {
-      const songg_deliriuzzz_dltxt = await axios.get(
-        BASE_URL + "/download/applemusicdl",
-        {
-          params: {
-            url: text,
+    try {
+      if (isUrlAppleMusic) {
+        const songg_deliriuzzz_dltxt = await axios.get(
+          BASE_URL + "/download/applemusicdl",
+          {
+            params: {
+              url: text,
+            },
           },
-        },
-      );
-      let applemusic_searchhhxdd = `	╭  ✦ Apple Music Download ✦  ╮\n
+        );
+        let applemusic_searchhhxdd = `	╭  ✦ Apple Music Download ✦  ╮\n
  *◦ Titulo :* ${songg_deliriuzzz_dltxt.data.data.name || "-"}
  *◦ Artista :* ${songg_deliriuzzz_dltxt.data.data.artists || "-"}
  *◦ Duracion :* ${songg_deliriuzzz_dltxt.data.data.type || "-"}
  *◦ Duracion :* ${songg_deliriuzzz_dltxt.data.data.duration || "-"}
  *◦ Enlace :* ${text.trim()}\n
 > ʟɪɢʜᴛᴡᴇɪɢʜᴛ ᴡᴀʙᴏᴛ ᴍᴀᴅᴇ ʙʏ ${BOT_CONFIG.CREATOR_NAME} ©`;
-      const rddeliriuszzz = await Darlyn.sendMessage(
-        m.chat,
-        {
-          image: { url: songg_deliriuzzz_dltxt.data.data.image },
-          caption: applemusic_searchhhxdd,
-        },
-        { quoted: m },
-      );
-      Darlyn.sendMessage(
-        m.chat,
-        {
-          audio: { url: songg_deliriuzzz_dltxt.data.data.download },
-          mimetype: "audio/mpeg",
-        },
-        { quoted: rddeliriuszzz },
-      );
-      statistics('filesize', (await sizeFromUrl(songg_deliriuzzz_dltxt.data.data.download)).size);
-    } else {
-      try {
+        const rddeliriuszzz = await Darlyn.sendMessage(
+          m.chat,
+          {
+            image: { url: songg_deliriuzzz_dltxt.data.data.image },
+            caption: applemusic_searchhhxdd,
+          },
+          { quoted: m },
+        );
+        await Darlyn.sendMessage(
+          m.chat,
+          {
+            audio: { url: songg_deliriuzzz_dltxt.data.data.download },
+            mimetype: "audio/mpeg",
+          },
+          { quoted: rddeliriuszzz },
+        );
+        statistics(
+          "filesize",
+          (await sizeFromUrl(songg_deliriuzzz_dltxt.data.data.download)).size,
+        );
+      } else {
         const ressss = await axios.get(BASE_URL + "/search/applemusic", {
           params: { text: text },
         });
-        const result = ressss.data;
+        const result = ressss.data.data ?? ressss.data;
         if (result.length > 0) {
-          const songg_deliriuzzz = result.find((dls) => dls.type === "Canción");
+          const songg_deliriuzzz =
+            result.find((dls) => dls.type === "Canción" && dls.url) ??
+            result.find((dls) => dls.url);
+          if (!songg_deliriuzzz) return m.reply("Canción no encontrada.");
           const songg_deliriuzzz_dl = await axios.get(
             BASE_URL + "/download/applemusicdl",
             {
@@ -78,7 +84,7 @@ module.exports = {
             },
             { quoted: m },
           );
-          Darlyn.sendMessage(
+          await Darlyn.sendMessage(
             m.chat,
             {
               audio: { url: songg_deliriuzzz_dl.data.data.download },
@@ -86,13 +92,18 @@ module.exports = {
             },
             { quoted: rddeliriuszzz },
           );
-          statistics('filesize', (await sizeFromUrl(songg_deliriuzzz_dl.data.data.download).size));
+          statistics(
+            "filesize",
+            (await sizeFromUrl(songg_deliriuzzz_dl.data.data.download)).size,
+          );
         } else {
           m.reply("*🚩 Cancion no encontrada.*");
         }
-      } catch (e) {
-        m.reply(new Error(e).message);
       }
+    } catch (e) {
+      return m.reply(
+        "No se pudo obtener el contenido. Comprueba el enlace o inténtalo más tarde.",
+      );
     }
   },
 };

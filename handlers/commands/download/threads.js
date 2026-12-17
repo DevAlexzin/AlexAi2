@@ -21,8 +21,8 @@ module.exports = {
       const res = await axios.get(`${BASE_URL}/download/threads`, {
         params: { url: text },
       });
-      if (res.data.status && res.data.data.length > 0) {
-        const media = res.data.data;
+      const media = res.data.data?.media ?? res.data.data;
+      if (res.data.status && Array.isArray(media) && media.length) {
         for (const item of media) {
           if (item.type === "image") {
             await Darlyn.sendMessage(
@@ -37,7 +37,7 @@ module.exports = {
               { quoted: m },
             );
           }
-          statistics('filesize', (await sizeFromUrl(item.url)).size);
+          statistics("filesize", (await sizeFromUrl(item.url)).size);
         }
       } else {
         m.reply("*🍟 Sin resultados para :* " + text);

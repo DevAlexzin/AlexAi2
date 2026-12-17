@@ -9,7 +9,7 @@ module.exports = {
   help: ["youtubestalk"],
   exec: async (m, Darlyn, { args, prefix, cmd }) => {
     if (args.length < 1) return m.reply(`*🚩 Ejemplo :* ${prefix + cmd} 😄`);
-    axios
+    return axios
       .get(BASE_URL + "/tools/ytstalk", {
         params: {
           channel: args.join(" "),
@@ -27,7 +27,7 @@ module.exports = {
  *◦ rssUrl :* ${result.rssUrl}
  *◦ Descripcion :* ${result.description}\n
 > ʟɪɢʜᴛᴡᴇɪɢʜᴛ ᴡᴀʙᴏᴛ ᴍᴀᴅᴇ ʙʏ ${BOT_CONFIG.CREATOR_NAME} ©`;
-        Darlyn.sendMessage(
+        await Darlyn.sendMessage(
           m.chat,
           {
             image: {
@@ -37,6 +37,11 @@ module.exports = {
           },
           { quoted: m },
         );
-      });
+      })
+      .catch(() =>
+        m.reply(
+          "No se pudo consultar el perfil. Revisa el nombre o inténtalo más tarde.",
+        ),
+      );
   },
 };

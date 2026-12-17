@@ -1,13 +1,11 @@
-# Rutas externas del proveedor original
+# Rutas pendientes de confirmar en OrbitXSpace
 
-Cada fila indica el archivo que consume la ruta. Se excluye la consulta local de país.
+Cada fila indica el archivo que consume la ruta. Instagram ya usa POST /instagram. El país se calcula localmente.
 
 - handlers/commands/anime/selfie.js → /anime/selfie
 - handlers/commands/download/applemusic.js → /download/applemusicdl
 - handlers/commands/download/applemusic.js → /search/applemusic
 - handlers/commands/download/gitclone.js → /download/gitclone
-- handlers/commands/download/ig.js → /download/igv2
-- handlers/commands/download/ig.js → /download/instagram
 - handlers/commands/download/pinterest.js → /download/pinterestdl
 - handlers/commands/download/pinterest.js → /search/pinterestv2
 - handlers/commands/download/reddit.js → /download/reddit
@@ -39,3 +37,4 @@ Cada fila indica el archivo que consume la ruta. Se excluye la consulta local de
 - utils/scraper.js → /search/soundcloud
 - utils/scraper.js → /search/unsplash
 - utils/sticker.js → /tools/emoji
+- handlers/commands/tools/boobs.js → /nsfw/boobs (descarga directa)

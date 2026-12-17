@@ -10,7 +10,7 @@ module.exports = {
   exec: async (m, Darlyn, { args }) => {
     const text = args.join(" ");
     if (!text) return m.reply("*Ingresa el usario de TikTok.*");
-    axios
+    return axios
       .get(BASE_URL + "/tools/tiktokstalk", {
         params: {
           q: text,
@@ -31,7 +31,7 @@ module.exports = {
 *› Total likes :* ${ConvertMiles(result.result.stats.heartCount)}
 *› Videos :* ${ConvertMiles(result.result.stats.videoCount)}
 *› Amigos :* ${ConvertMiles(result.result.stats.friendCount)}\n\n> *❄️ Powered By Delirius (神志不清)*`;
-        Darlyn.sendMessage(
+        await Darlyn.sendMessage(
           m.chat,
           {
             image: {
@@ -43,6 +43,11 @@ module.exports = {
           },
           { quoted: m },
         );
-      });
+      })
+      .catch(() =>
+        m.reply(
+          "No se pudo consultar el perfil. Revisa el nombre o inténtalo más tarde.",
+        ),
+      );
   },
 };

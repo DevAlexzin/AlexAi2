@@ -9,15 +9,23 @@ module.exports = {
   exec: async (m, Darlyn, { prefix, cmd, args }) => {
     if (args.length < 1)
       return m.reply(`*🚩 Ejemplo :* ${prefix + cmd} caterpie`);
-    axios
+    return axios
       .get(BASE_URL + "/search/pokecard", {
         params: {
           text: args.join(" "),
         },
         responseType: "arraybuffer",
       })
-      .then((__) => {
-        Darlyn.sendMessage(m.chat, { image: __.data, caption: "> ʟɪɢʜᴛᴡᴇɪɢʜᴛ ᴡᴀʙᴏᴛ ᴍᴀᴅᴇ ʙʏ " + BOT_CONFIG.CREATOR_NAME + " ©" }, { quoted: m });
+      .then(async (__) => {
+        await Darlyn.sendMessage(
+          m.chat,
+          {
+            image: __.data,
+            caption:
+              "> ʟɪɢʜᴛᴡᴇɪɢʜᴛ ᴡᴀʙᴏᴛ ᴍᴀᴅᴇ ʙʏ " + BOT_CONFIG.CREATOR_NAME + " ©",
+          },
+          { quoted: m },
+        );
       })
       .catch((__e) => {
         m.reply(new Error(__e).message);

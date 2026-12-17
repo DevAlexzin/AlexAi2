@@ -15,40 +15,43 @@ module.exports = {
         `*🚩 Ingresa un enlace o busqueda de Spotify.*\n\n*Ejemplo ∙* ${prefix + cmd} https://open.spotify.com/track/22fSzde77hjB052Vo155LF\n\n*Ejemplo:* ${prefix + cmd} Feel Special`,
       );
     const isUrlSpotify = /^(https?:\/\/)/.test(text);
-    if (isUrlSpotify) {
-      const songg_deliriuzzz_dltxt = await axios.get(
-        BASE_URL + "/download/spotifydlv3",
-        {
-          params: {
-            url: text,
+    try {
+      if (isUrlSpotify) {
+        const songg_deliriuzzz_dltxt = await axios.get(
+          BASE_URL + "/download/spotifydlv3",
+          {
+            params: {
+              url: text,
+            },
           },
-        },
-      );
-      let spotify_download = `	╭  ✦ Spotify Download ✦  ╮\n
+        );
+        let spotify_download = `	╭  ✦ Spotify Download ✦  ╮\n
  *◦ Titulo :* ${songg_deliriuzzz_dltxt.data.data.title || "-"}
  *◦ Artista :* ${songg_deliriuzzz_dltxt.data.data.author || "-"}
  *◦ Type :* ${songg_deliriuzzz_dltxt.data.data.type || "-"}
  *◦ Enlace :* ${text.trim()}\n
 > ʟɪɢʜᴛᴡᴇɪɢʜᴛ ᴡᴀʙᴏᴛ ᴍᴀᴅᴇ ʙʏ ${BOT_CONFIG.CREATOR_NAME} ©`;
-      await Darlyn.sendMessage(
-        m.chat,
-        {
-          image: { url: songg_deliriuzzz_dltxt.data.data.image },
-          caption: spotify_download,
-        },
-        { quoted: m },
-      );
-      Darlyn.sendMessage(
-        m.chat,
-        {
-          audio: { url: songg_deliriuzzz_dltxt.data.data.url },
-          mimetype: "audio/mpeg",
-        },
-        { quoted: m },
-      );
-      statistics('filesize', (await sizeFromUrl(songg_deliriuzzz_dltxt.data.data.image)).size);
-    } else {
-      try {
+        await Darlyn.sendMessage(
+          m.chat,
+          {
+            image: { url: songg_deliriuzzz_dltxt.data.data.image },
+            caption: spotify_download,
+          },
+          { quoted: m },
+        );
+        await Darlyn.sendMessage(
+          m.chat,
+          {
+            audio: { url: songg_deliriuzzz_dltxt.data.data.url },
+            mimetype: "audio/mpeg",
+          },
+          { quoted: m },
+        );
+        statistics(
+          "filesize",
+          (await sizeFromUrl(songg_deliriuzzz_dltxt.data.data.image)).size,
+        );
+      } else {
         const ressss = await axios.get(BASE_URL + "/search/spotify", {
           params: {
             q: text,
@@ -73,7 +76,7 @@ module.exports = {
  *◦ Popularidad :* ${result[0].popularity || "-"}
  *◦ Enlace :* ${result[0].url}\n
 > ʟɪɢʜᴛᴡᴇɪɢʜᴛ ᴡᴀʙᴏᴛ ᴍᴀᴅᴇ ʙʏ ${BOT_CONFIG.CREATOR_NAME} ©`;
-          Darlyn.sendMessage(
+          await Darlyn.sendMessage(
             m.chat,
             {
               image: { url: result[0].image },
@@ -81,7 +84,7 @@ module.exports = {
             },
             { quoted: m },
           );
-          Darlyn.sendMessage(
+          await Darlyn.sendMessage(
             m.chat,
             {
               audio: { url: songg_deliriuzzz_dl.data.data.url },
@@ -89,13 +92,15 @@ module.exports = {
             },
             { quoted: m },
           );
-          statistics('filesize', (await sizeFromUrl(result[0].image)).size);
+          statistics("filesize", (await sizeFromUrl(result[0].image)).size);
         } else {
           m.reply("*🚩 Cancion no encontrada.*");
         }
-      } catch (e) {
-        m.reply(new Error(e).message);
       }
+    } catch (e) {
+      return m.reply(
+        "No se pudo obtener el contenido. Comprueba el enlace o inténtalo más tarde.",
+      );
     }
   },
 };

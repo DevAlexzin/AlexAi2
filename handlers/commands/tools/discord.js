@@ -15,7 +15,7 @@ module.exports = {
       const ms = m.quoted ? m.quoted : m;
       let media = await Darlyn.downloadMediaMessage(ms);
       const urll = await UploadBuffer(media);
-      axios
+      return axios
         .get(BASE_URL + "/tools/cdn", {
           params: { url: urll, filename: m.pushName },
         })
