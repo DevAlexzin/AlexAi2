@@ -16,7 +16,7 @@ const {
     jidDecode,
     WAMessageStubType,
   } = require("@whiskeysockets/baileys"),
-  qrcode = require("qrcode-terminal"),
+  { chooseLogin, pairingHandler } = require("./utils/pairing"),
   { Boom } = require("@hapi/boom"),
   moment = require("moment-timezone"),
   _ = require("lodash"),
@@ -36,6 +36,9 @@ const config = require("./utils/config.json"),
   { statistics, groupManage, Users } = require("./db"),
   messageText = require("./utils/message-text"),
   start = async () => {
+    const { state: _0x19e606, saveCreds: _0x5546f6 } =
+      await useMultiFileAuthState(config.SESSION_NAME);
+    const phone = await chooseLogin(_0x19e606.creds);
     const _0xa84895 = (plugins ??= Object.assign(
         pluginLoader("../handlers/commands"),
         pluginLoader("../handlers/events"),
@@ -71,9 +74,7 @@ const config = require("./utils/config.json"),
             " messages in ") +
           (color((Date.now() - Date.now()) / 0x3e8, "#38ef7d") + "s"),
       ));
-    const { state: _0x19e606, saveCreds: _0x5546f6 } =
-        await useMultiFileAuthState(config.SESSION_NAME),
-      _0x50cc0b = makeWASocket({
+    const _0x50cc0b = makeWASocket({
         version: _0x141cb5,
         printQRInTerminal: false,
         logger: pino({ level: "silent" }),
@@ -100,11 +101,10 @@ const config = require("./utils/config.json"),
         userDevicesCache: new NodeCache({ stdTTL: 0x0, checkperiod: 0x0 }),
         waWebSocketUrl: "wss://web.whatsapp.com/ws/chat?ED=CAIICA",
       });
+    const onQr = pairingHandler(_0x50cc0b, phone);
     ((store.bind(_0x50cc0b.ev), (global.client = _0x50cc0b)),
       _0x50cc0b.ev.on("connection.update", async (_0x183d4c) => {
-        _0x183d4c.qr &&
-          (console.log("Scan the QR code to login"),
-          qrcode.generate(_0x183d4c.qr, { small: true }));
+        if (_0x183d4c.qr) await onQr(_0x183d4c.qr);
         const { connection: _0x1315a4, lastDisconnect: _0x31fd08 } = _0x183d4c;
         if (_0x1315a4 === "connecting")
           console.log(

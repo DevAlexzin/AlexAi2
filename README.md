@@ -12,7 +12,15 @@ npm test
 npm start
 ```
 
-Vincula la cuenta desde Dispositivos vinculados en WhatsApp escaneando el QR en una terminal privada. Prueba `!menu` y `!ping`. Los mensajes propios tienen permisos de propietario. Mantén privados el QR, la carpeta auth y los archivos de SQLite. Para detener el proceso pulsa Ctrl+C.
+### Vinculación de WhatsApp
+
+En una terminal interactiva sin sesión guardada, elige **1** para QR o **2** para un código numérico de ocho dígitos. También puedes ejecutar directamente `npm run code` o `npm run qr`.
+
+Para usar código, introduce el número de tu cuenta con el prefijo internacional. Abre WhatsApp en el móvil, entra en **Dispositivos vinculados → Vincular un dispositivo → Vincular con número de teléfono** e introduce los ocho dígitos que aparecen en la terminal. El guion solo separa los grupos. Mantén privados el número, el código y los registros de la terminal.
+
+Sin terminal interactiva, `npm start` conserva el modo QR. Para usar `npm run code` sin interacción, define `WA_PHONE` en el entorno del proceso. Las sesiones vinculadas se reutilizan automáticamente.
+
+Prueba `!menu` y `!ping`. Los mensajes propios tienen permisos de propietario. Mantén privados el QR, la carpeta auth y los archivos de SQLite. Para detener el proceso pulsa Ctrl+C.
 
 ## Integraciones
 

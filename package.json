@@ -8,6 +8,8 @@
   },
   "scripts": {
     "start": "node .",
+    "code": "node . --code",
+    "qr": "node . --qr",
     "test": "node --test"
   },
   "repository": {
